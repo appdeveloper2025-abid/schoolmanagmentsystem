@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Fee Settings - AIMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Fee Settings Test</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Current Class Fees</h5>
+                    </div>
+                    <div class="card-body" id="currentFees">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Test Fee Update</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Class</label>
+                            <select class="form-select" id="testClass">
+                                <option value="Class 1">Class 1</option>
+                                <option value="Class 2">Class 2</option>
+                                <option value="Class 3">Class 3</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">New Fee Amount</label>
+                            <input type="number" class="form-control" id="testFee" value="3000">
+                        </div>
+                        <button class="btn btn-primary" onclick="testFeeUpdate()">Update Fee</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Test Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="testResults"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        function loadCurrentFees() {
+            const settings = AIMSDB.getSettings();
+            const classFees = settings.classFees || {};
+            
+            let html = '<table class="table table-sm">';
+            Object.entries(classFees).forEach(([className, fee]) => {
+                html += `<tr><td>${className}</td><td>PKR ${fee.toLocaleString()}</td></tr>`;
+            });
+            html += '</table>';
+            
+            document.getElementById('currentFees').innerHTML = html;
+        }
+        
+        function testFeeUpdate() {
+            const className = document.getElementById('testClass').value;
+            const newFee = parseFloat(document.getElementById('testFee').value);
+            
+            // Create test class fees object
+            const settings = AIMSDB.getSettings();
+            const classFees = { ...settings.classFees };
+            classFees[className] = newFee;
+            
+            // Update fees
+            const success = AIMSDB.updateClassFees(classFees);
+            
+            let resultHtml = `<div class="alert ${success ? 'alert-success' : 'alert-danger'}">`;
+            resultHtml += `<strong>Test Result:</strong> ${success ? 'SUCCESS' : 'FAILED'}<br>`;
+            resultHtml += `Updated ${className} fee to PKR ${newFee.toLocaleString()}<br>`;
+            resultHtml += `Timestamp: ${new Date().toLocaleString()}`;
+            resultHtml += '</div>';
+            
+            document.getElementById('testResults').innerHTML = resultHtml;
+            
+            // Reload current fees
+            loadCurrentFees();
+            
+            // Test cross-page update
+            window.dispatchEvent(new CustomEvent('feesUpdated', {
+                detail: { classFees, affectedStudents: 1 }
+            }));
+        }
+        
+        // Listen for fee updates
+        window.addEventListener('feesUpdated', function(event) {
+            const alertHtml = `<div class="alert alert-info">Cross-page update received! ${event.detail.affectedStudents} students affected</div>`;
+            document.getElementById('testResults').innerHTML += alertHtml;
+        });
+        
+        // Load initial data
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCurrentFees();
+        });
+    </script>
+</body>
+</html>

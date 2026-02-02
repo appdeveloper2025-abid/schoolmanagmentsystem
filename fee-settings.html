@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Settings - AIMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-icon-circle">
+                    <img src="images/logo.png" alt="AIMS Logo">
+                </div>
+                AIMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-student.html"><i class="fas fa-user-plus"></i> Add Student</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="view-students.html"><i class="fas fa-users"></i> View Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="fee-settings.html"><i class="fas fa-cogs"></i> Fee Settings</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add-student.html">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view-students.html">
+                                <i class="fas fa-users"></i> View Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-report.html">
+                                <i class="fas fa-chart-bar"></i> Student Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-results.html">
+                                <i class="fas fa-plus-circle"></i> Add Result
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finance.html">
+                                <i class="fas fa-money-bill-wave"></i> School Finance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="fee-settings.html">
+                                <i class="fas fa-cogs"></i> Fee Settings
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="upload-excel.html">
+                                <i class="fas fa-upload"></i> Upload Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="generate-excel.html">
+                                <i class="fas fa-download"></i> Generate Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2"><i class="fas fa-cogs me-2"></i>Fee Settings</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button class="btn btn-outline-info me-2" id="viewCurrentFees">
+                            <i class="fas fa-list me-1"></i> Current Fees
+                        </button>
+                        <button class="btn btn-success" id="saveAllFees">
+                            <i class="fas fa-save me-1"></i> Save All Settings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fee Settings Form -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card shadow">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-money-bill-wave me-2"></i>Class-wise Fee Structure</h5>
+                                <small class="text-muted">Set monthly fee amounts for each class. Changes will update all existing students.</small>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Important:</strong> Updating fees will automatically recalculate monthly fees and remaining balances for all existing students in the respective classes. This action cannot be undone.
+                                </div>
+                                
+                                <form id="feeSettingsForm">
+                                    <div class="row" id="feeSettingsContainer">
+                                        <!-- Fee settings will be generated here -->
+                                    </div>
+                                    
+                                    <div class="row mt-4">
+                                        <div class="col-12">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <button type="button" class="btn btn-outline-secondary" id="resetFees">
+                                                        <i class="fas fa-undo me-1"></i> Reset to Default
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-primary ms-2" id="previewChanges">
+                                                        <i class="fas fa-eye me-1"></i> Preview Changes
+                                                    </button>
+                                                </div>
+                                                <div>
+                                                    <span class="text-muted me-3" id="totalStudentsAffected">0 students will be affected</span>
+                                                    <button type="button" class="btn btn-success" id="saveAllFees">
+                                                        <i class="fas fa-save me-1"></i> Save All Settings
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="footer-content">
+                <i class="fas fa-code footer-icon"></i>
+                Crafted with excellence by <a href="#" class="footer-designer">ABID MEHMOOD</a>
+                <i class="fas fa-heart footer-icon"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔧 Initializing Fee Settings page...');
+            loadFeeSettings();
+            
+            // Event listeners
+            document.getElementById('saveAllFees').addEventListener('click', saveFeeSettings);
+            document.getElementById('resetFees').addEventListener('click', resetToDefault);
+            document.getElementById('previewChanges').addEventListener('click', previewChanges);
+            document.getElementById('viewCurrentFees').addEventListener('click', viewCurrentFees);
+            
+            // Update affected students count when fees change
+            document.addEventListener('input', function(e) {
+                if (e.target.type === 'number' && e.target.id.startsWith('fee_')) {
+                    updateAffectedStudentsCount();
+                }
+            });
+        });
+
+        function loadFeeSettings() {
+            const classes = AIMSUtils.generateClassOptions();
+            const settings = AIMSDB.getSettings();
+            const classFees = settings.classFees || {};
+            
+            const container = document.getElementById('feeSettingsContainer');
+            container.innerHTML = classes.map(className => {
+                const currentFee = classFees[className] || 0;
+                const inputId = `fee_${className.replace(/\s+/g, '_')}`;
+                
+                return `
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card h-100 fee-card">
+                            <div class="card-body">
+                                <h6 class="card-title d-flex justify-content-between align-items-center">
+                                    ${className}
+                                    <span class="badge bg-primary" id="count_${inputId}">0</span>
+                                </h6>
+                                <div class="input-group">
+                                    <span class="input-group-text">PKR</span>
+                                    <input type="number" class="form-control" 
+                                           id="${inputId}" 
+                                           value="${currentFee}" 
+                                           min="0" step="1" 
+                                           placeholder="Enter fee amount"
+                                           data-class="${className}">
+                                </div>
+                                <small class="text-muted mt-1 d-block">Current: PKR ${currentFee.toLocaleString()}</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            updateStudentCounts();
+            updateAffectedStudentsCount();
+        }
+
+        function updateStudentCounts() {
+            const students = AIMSDB.getStudents();
+            const classCounts = {};
+            
+            students.forEach(student => {
+                classCounts[student.class] = (classCounts[student.class] || 0) + 1;
+            });
+            
+            Object.entries(classCounts).forEach(([className, count]) => {
+                const inputId = `fee_${className.replace(/\s+/g, '_')}`;
+                const countElement = document.getElementById(`count_${inputId}`);
+                if (countElement) {
+                    countElement.textContent = count;
+                }
+            });
+        }
+
+        function updateAffectedStudentsCount() {
+            const students = AIMSDB.getStudents();
+            const settings = AIMSDB.getSettings();
+            const currentFees = settings.classFees || {};
+            
+            let affectedCount = 0;
+            const classes = AIMSUtils.generateClassOptions();
+            
+            classes.forEach(className => {
+                const inputId = `fee_${className.replace(/\s+/g, '_')}`;
+                const input = document.getElementById(inputId);
+                if (input) {
+                    const newFee = parseFloat(input.value) || 0;
+                    const currentFee = currentFees[className] || 0;
+                    
+                    if (newFee !== currentFee) {
+                        const studentsInClass = students.filter(s => s.class === className).length;
+                        affectedCount += studentsInClass;
+                    }
+                }
+            });
+            
+            const affectedElement = document.getElementById('totalStudentsAffected');
+            if (affectedElement) {
+                affectedElement.textContent = `${affectedCount} students will be affected`;
+                affectedElement.className = affectedCount > 0 ? 'text-warning me-3' : 'text-muted me-3';
+            }
+        }
+
+        function saveFeeSettings() {
+            const classes = AIMSUtils.generateClassOptions();
+            const classFees = {};
+            let hasChanges = false;
+            let affectedStudents = 0;
+            
+            classes.forEach(className => {
+                const inputId = `fee_${className.replace(/\s+/g, '_')}`;
+                const input = document.getElementById(inputId);
+                if (input) {
+                    const feeAmount = parseFloat(input.value) || 0;
+                    classFees[className] = feeAmount;
+                    
+                    // Check if there are changes
+                    const currentSettings = AIMSDB.getSettings();
+                    const currentFee = currentSettings.classFees?.[className] || 0;
+                    if (feeAmount !== currentFee) {
+                        hasChanges = true;
+                        const students = AIMSDB.getStudents();
+                        affectedStudents += students.filter(s => s.class === className).length;
+                    }
+                }
+            });
+            
+            if (!hasChanges) {
+                AIMSUtils.showNotification('No changes to save', 'info');
+                return;
+            }
+            
+            // Show confirmation dialog for significant changes
+            if (affectedStudents > 0) {
+                const confirmMsg = `This will update fees for ${affectedStudents} students. Continue?`;
+                if (!confirm(confirmMsg)) {
+                    return;
+                }
+            }
+            
+            // Show loading state
+            const saveBtn = document.getElementById('saveAllFees');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<span class="loading-spinner"></span> Saving...';
+            saveBtn.disabled = true;
+            
+            try {
+                if (AIMSDB.updateClassFees(classFees)) {
+                    AIMSUtils.showNotification(`Fee settings saved! ${affectedStudents} students updated. Refreshing pages...`, 'success');
+                    
+                    // Broadcast update to other pages
+                    window.dispatchEvent(new CustomEvent('feesUpdated', {
+                        detail: { classFees, affectedStudents }
+                    }));
+                    
+                    // Auto-refresh current page after delay
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                } else {
+                    throw new Error('Failed to save fee settings');
+                }
+            } catch (error) {
+                console.error('Error saving fee settings:', error);
+                AIMSUtils.showNotification('Error saving fee settings', 'error');
+            } finally {
+                saveBtn.innerHTML = originalText;
+                saveBtn.disabled = false;
+            }
+        }
+
+        function resetToDefault() {
+            const defaultFees = {
+                'Nursery': 1500,
+                'LKG': 1800,
+                'UKG': 2000,
+                'Class 1': 2200,
+                'Class 2': 2400,
+                'Class 3': 2600,
+                'Class 4': 2800,
+                'Class 5': 3000,
+                'Class 6': 3200,
+                'Class 7': 3400,
+                'Class 8': 3600,
+                'Class 9': 3800,
+                'Class 10': 4000,
+                'Class 11': 4500,
+                'Class 12': 5000
+            };
+            
+            Object.entries(defaultFees).forEach(([className, fee]) => {
+                const inputId = `fee_${className.replace(/\s+/g, '_')}`;
+                const input = document.getElementById(inputId);
+                if (input) {
+                    input.value = fee;
+                }
+            });
+            
+            updateAffectedStudentsCount();
+            AIMSUtils.showNotification('Fees reset to default values', 'info');
+        }
+
+        function previewChanges() {
+            const students = AIMSDB.getStudents();
+            const settings = AIMSDB.getSettings();
+            const currentFees = settings.classFees || {};
+            const classes = AIMSUtils.generateClassOptions();
+            
+            let changesHtml = '<div class="table-responsive"><table class="table table-sm"><thead><tr><th>Class</th><th>Current Fee</th><th>New Fee</th><th>Students</th><th>Impact</th></tr></thead><tbody>';
+            let hasChanges = false;
+            
+            classes.forEach(className => {
+                const inputId = `fee_${className.replace(/\s+/g, '_')}`;
+                const input = document.getElementById(inputId);
+                if (input) {
+                    const newFee = parseFloat(input.value) || 0;
+                    const currentFee = currentFees[className] || 0;
+                    const studentsInClass = students.filter(s => s.class === className).length;
+                    
+                    if (newFee !== currentFee && studentsInClass > 0) {
+                        hasChanges = true;
+                        const difference = newFee - currentFee;
+                        const impactClass = difference > 0 ? 'text-success' : 'text-danger';
+                        const impactIcon = difference > 0 ? '↑' : '↓';
+                        
+                        changesHtml += `
+                            <tr>
+                                <td>${className}</td>
+                                <td>PKR ${currentFee.toLocaleString()}</td>
+                                <td>PKR ${newFee.toLocaleString()}</td>
+                                <td>${studentsInClass}</td>
+                                <td class="${impactClass}">${impactIcon} PKR ${Math.abs(difference).toLocaleString()}</td>
+                            </tr>
+                        `;
+                    }
+                }
+            });
+            
+            changesHtml += '</tbody></table></div>';
+            
+            if (!hasChanges) {
+                changesHtml = '<div class="text-center text-muted py-4"><i class="fas fa-info-circle fa-2x mb-2"></i><div>No changes detected</div></div>';
+            }
+            
+            const modalHtml = `
+                <div class="modal fade" id="previewModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Preview Fee Changes</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                ${changesHtml}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                ${hasChanges ? '<button type="button" class="btn btn-success" onclick="saveFeeSettings(); bootstrap.Modal.getInstance(document.getElementById(\'previewModal\')).hide();">Apply Changes</button>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            const modal = new bootstrap.Modal(document.getElementById('previewModal'));
+            modal.show();
+            
+            modal._element.addEventListener('hidden.bs.modal', function() {
+                document.getElementById('previewModal').remove();
+            });
+        }
+
+        function viewCurrentFees() {
+            const settings = AIMSDB.getSettings();
+            const classFees = settings.classFees || {};
+            const students = AIMSDB.getStudents();
+            
+            let feesHtml = '<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Class</th><th>Monthly Fee</th><th>Students</th><th>Total Monthly Revenue</th></tr></thead><tbody>';
+            let totalRevenue = 0;
+            
+            Object.entries(classFees).forEach(([className, fee]) => {
+                const studentsInClass = students.filter(s => s.class === className).length;
+                const classRevenue = fee * studentsInClass;
+                totalRevenue += classRevenue;
+                
+                feesHtml += `
+                    <tr>
+                        <td>${className}</td>
+                        <td>PKR ${fee.toLocaleString()}</td>
+                        <td>${studentsInClass}</td>
+                        <td>PKR ${classRevenue.toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+            
+            feesHtml += `
+                </tbody>
+                <tfoot>
+                    <tr class="table-primary">
+                        <th>Total</th>
+                        <th>-</th>
+                        <th>${students.length}</th>
+                        <th>PKR ${totalRevenue.toLocaleString()}</th>
+                    </tr>
+                </tfoot>
+                </table></div>
+            `;
+            
+            const modalHtml = `
+                <div class="modal fade" id="currentFeesModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Current Fee Structure</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                ${feesHtml}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            const modal = new bootstrap.Modal(document.getElementById('currentFeesModal'));
+            modal.show();
+            
+            modal._element.addEventListener('hidden.bs.modal', function() {
+                document.getElementById('currentFeesModal').remove();
+            });
+        }
+    </script>
+</body>
+</html>

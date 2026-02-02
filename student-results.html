@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Results - AIMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-icon-circle">
+                    <img src="images/logo.png" alt="AIMS Logo">
+                </div>
+                AIMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-student.html"><i class="fas fa-user-plus"></i> Add Student</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="view-students.html"><i class="fas fa-users"></i> View Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="student-results.html"><i class="fas fa-trophy"></i> Results</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add-student.html">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view-students.html">
+                                <i class="fas fa-users"></i> View Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="student-results.html">
+                                <i class="fas fa-plus-circle"></i> Add Result
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-report.html">
+                                <i class="fas fa-chart-bar"></i> Student Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finance.html">
+                                <i class="fas fa-money-bill-wave"></i> School Finance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="fee-settings.html">
+                                <i class="fas fa-cogs"></i> Fee Settings
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="upload-excel.html">
+                                <i class="fas fa-upload"></i> Upload Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="generate-excel.html">
+                                <i class="fas fa-download"></i> Generate Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2"><i class="fas fa-trophy me-2"></i>Student Results Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button class="btn btn-primary me-2" id="addResultBtn">
+                            <i class="fas fa-plus me-1"></i> Add Result
+                        </button>
+                        <button class="btn btn-outline-secondary print-btn" data-print-target="resultsContent">
+                            <i class="fas fa-print me-1"></i> Print Results
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card shadow mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Class Filter</label>
+                                <select class="form-select" id="classFilter">
+                                    <option value="">All Classes</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Semester</label>
+                                <select class="form-select" id="semesterFilter">
+                                    <option value="">All Semesters</option>
+                                    <option value="Semester 1">Semester 1</option>
+                                    <option value="Semester 2">Semester 2</option>
+                                    <option value="Semester 3">Semester 3</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Search Student</label>
+                                <input type="text" class="form-control" id="studentSearch" placeholder="Search by name or ID">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">&nbsp;</label>
+                                <button class="btn btn-outline-primary w-100" onclick="loadResults()">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Content -->
+                <div id="resultsContent">
+                    <!-- Results Table -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header">
+                            <h6 class="m-0 font-weight-bold text-primary">Student Results</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="resultsTable">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Class</th>
+                                            <th>Overall %</th>
+                                            <th>Grade</th>
+                                            <th>Semester 1</th>
+                                            <th>Semester 2</th>
+                                            <th>Semester 3</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="resultsTableBody">
+                                        <!-- Results will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div id="resultsEmptyState" class="text-center py-5" style="display: none;">
+                                <i class="fas fa-trophy fa-4x text-muted mb-3"></i>
+                                <h4 class="text-muted">No Results Found</h4>
+                                <p class="text-muted">No student results match the current filters.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Result Modal -->
+    <div class="modal fade" id="resultModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resultModalTitle">Add Student Result</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="resultForm">
+                        <input type="hidden" id="editStudentId">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Select Student</label>
+                                <select class="form-select" id="studentSelect" required>
+                                    <option value="">Choose Student</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Semester</label>
+                                <select class="form-select" id="semesterSelect" required>
+                                    <option value="">Choose Semester</option>
+                                    <option value="Semester 1">Semester 1</option>
+                                    <option value="Semester 2">Semester 2</option>
+                                    <option value="Semester 3">Semester 3</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="subjectsContainer">
+                            <h6>Subjects & Marks</h6>
+                            <div id="subjectsList"></div>
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addSubjectToModal()">
+                                <i class="fas fa-plus"></i> Add Subject
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveResultBtn">Save Result</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Result Modal -->
+    <div class="modal fade" id="viewResultModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Student Result Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="viewResultContent">
+                    <!-- Result details will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="shareWhatsAppBtn">
+                        <i class="fab fa-whatsapp"></i> Share on WhatsApp
+                    </button>
+                    <button type="button" class="btn btn-primary" id="printResultBtn">
+                        <i class="fas fa-print"></i> Print Result
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="footer-content">
+                <i class="fas fa-code footer-icon"></i>
+                Crafted with excellence by <a href="#" class="footer-designer">ABID MEHMOOD</a>
+                <i class="fas fa-heart footer-icon"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/results.js"></script>
+</body>
+</html>

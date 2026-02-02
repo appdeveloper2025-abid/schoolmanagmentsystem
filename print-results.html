@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Print Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .navbar, .sidebar, .btn, .card-header { display: none !important; }
+            body { margin: 0; padding: 20px; }
+            .print-header { text-align: center; margin-bottom: 30px; }
+            .print-header h1 { color: #ff6600; font-size: 2.5rem; margin-bottom: 10px; }
+            .print-header h2 { color: #333; font-size: 1.8rem; margin-bottom: 5px; }
+            .class-section { page-break-before: always; margin-bottom: 40px; }
+            .class-section:first-child { page-break-before: auto; }
+            .class-title { background: #ff6600; color: white; padding: 10px; text-align: center; font-size: 1.5rem; margin-bottom: 20px; }
+            .results-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+            .results-table th, .results-table td { border: 1px solid #333; padding: 8px; text-align: center; }
+            .results-table th { background: #f0f0f0; font-weight: bold; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary no-print">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-icon-circle">
+                    <img src="images/logo.png" alt="SMS Logo">
+                </div>
+                SMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-student.html"><i class="fas fa-user-plus"></i> Add Student</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="view-students.html"><i class="fas fa-users"></i> View Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="finance.html"><i class="fas fa-chart-line"></i> Finance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="print-results.html"><i class="fas fa-print"></i> Print Results</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> <span class="user-name">Admin</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse no-print">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add-student.html">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view-students.html">
+                                <i class="fas fa-users"></i> View Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-report.html">
+                                <i class="fas fa-chart-bar"></i> Student Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-results.html">
+                                <i class="fas fa-plus-circle"></i> Add Result
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finance.html">
+                                <i class="fas fa-money-bill-wave"></i> School Finance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="print-results.html">
+                                <i class="fas fa-print"></i> Print Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">
+                                <i class="fas fa-info-circle"></i> About
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10">
+                <!-- Controls -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom no-print">
+                    <h1 class="h2"><i class="fas fa-print"></i> Print Student Results</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-primary me-2" onclick="printResults()">
+                            <i class="fas fa-print me-1"></i> Print All Results
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="window.location.reload()">
+                            <i class="fas fa-sync-alt me-1"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Print Header (only visible when printing) -->
+                <div class="print-header" style="display: none;">
+                    <h1>SMS - School Management System</h1>
+                    <h2>Student Academic Results</h2>
+                    <p>Academic Year: <span id="printYear"></span></p>
+                    <hr>
+                </div>
+
+                <!-- Results Content -->
+                <div id="resultsContent">
+                    <!-- Results will be loaded here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer no-print">
+        <div class="container-fluid">
+            <div class="footer-content">
+                <div class="developer-card">
+                    <img src="images/dev1.jpg" alt="Developer 1" class="developer-photo">
+                    <span class="developer-name">Developer 1</span>
+                </div>
+                <div class="developer-card">
+                    <img src="images/dev2.jpg" alt="Developer 2" class="developer-photo">
+                    <span class="developer-name">Developer 2</span>
+                </div>
+                <div class="developer-card">
+                    <img src="images/dev3.jpg" alt="Developer 3" class="developer-photo">
+                    <span class="developer-name">Developer 3</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStudentResults();
+            document.getElementById('printYear').textContent = new Date().getFullYear();
+        });
+
+        function loadStudentResults() {
+            const students = AIMSDB.getStudents();
+            const resultsContent = document.getElementById('resultsContent');
+            
+            // Group students by class
+            const studentsByClass = {};
+            students.forEach(student => {
+                if (!studentsByClass[student.class]) {
+                    studentsByClass[student.class] = [];
+                }
+                studentsByClass[student.class].push(student);
+            });
+
+            let html = '';
+            
+            // Generate results for each class
+            Object.keys(studentsByClass).sort().forEach(className => {
+                const classStudents = studentsByClass[className];
+                
+                html += `
+                    <div class="class-section">
+                        <div class="card shadow mb-4">
+                            <div class="card-header no-print">
+                                <h5 class="m-0 font-weight-bold text-primary">${className} - Results</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="class-title">${className} - Academic Results</div>
+                                <table class="table table-bordered results-table">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Student Name</th>
+                                            <th>Father Name</th>
+                                            <th>Semester 01 Marks</th>
+                                            <th>Semester 02 Marks</th>
+                                            <th>Semester 03 Marks</th>
+                                            <th>Total Marks</th>
+                                            <th>Percentage</th>
+                                            <th>Grade</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                `;
+
+                classStudents.forEach((student, index) => {
+                    const academicRecords = student.academicRecords || {};
+                    const semesters = academicRecords.semesters || {};
+                    const overall = academicRecords.overallPerformance || {};
+                    
+                    const sem1Marks = semesters['Semester 1'] ? 
+                        `${semesters['Semester 1'].obtainedMarks || 0}/${semesters['Semester 1'].totalMarks || 0}` : '0/0';
+                    const sem2Marks = semesters['Semester 2'] ? 
+                        `${semesters['Semester 2'].obtainedMarks || 0}/${semesters['Semester 2'].totalMarks || 0}` : '0/0';
+                    const sem3Marks = semesters['Semester 3'] ? 
+                        `${semesters['Semester 3'].obtainedMarks || 0}/${semesters['Semester 3'].totalMarks || 0}` : '0/0';
+                    
+                    const totalMarks = overall.totalMarks || 0;
+                    const obtainedMarks = overall.obtainedMarks || 0;
+                    const percentage = overall.percentage ? overall.percentage.toFixed(1) : '0.0';
+                    const grade = overall.grade || 'N/A';
+
+                    html += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${student.name}</td>
+                            <td>${student.fatherName}</td>
+                            <td>${sem1Marks}</td>
+                            <td>${sem2Marks}</td>
+                            <td>${sem3Marks}</td>
+                            <td>${obtainedMarks}/${totalMarks}</td>
+                            <td>${percentage}%</td>
+                            <td>${grade}</td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                                    </tbody>
+                                </table>
+                                <div class="text-end mt-3">
+                                    <small class="text-muted">Total Students: ${classStudents.length}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (Object.keys(studentsByClass).length === 0) {
+                html = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                        <h4>No Students Found</h4>
+                        <p class="text-muted">Please add students first to view their results.</p>
+                        <a href="add-student.html" class="btn btn-primary">
+                            <i class="fas fa-user-plus me-1"></i> Add Student
+                        </a>
+                    </div>
+                `;
+            }
+
+            resultsContent.innerHTML = html;
+        }
+
+        function printResults() {
+            // Show print header
+            document.querySelector('.print-header').style.display = 'block';
+            
+            // Print the page
+            window.print();
+            
+            // Hide print header after printing
+            setTimeout(() => {
+                document.querySelector('.print-header').style.display = 'none';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

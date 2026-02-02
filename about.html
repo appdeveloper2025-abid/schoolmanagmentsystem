@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - About</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/icon-192x192.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6600">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SMS">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-icon-circle">
+                    <img src="images/logo.png" alt="SMS Logo">
+                </div>
+                SMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-student.html"><i class="fas fa-user-plus"></i> Add Student</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="view-students.html"><i class="fas fa-users"></i> View Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="finance.html"><i class="fas fa-chart-line"></i> Finance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html"><i class="fas fa-info-circle"></i> About</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> <span class="user-name">Admin</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add-student.html">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view-students.html">
+                                <i class="fas fa-users"></i> View Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-report.html">
+                                <i class="fas fa-chart-bar"></i> Student Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-results.html">
+                                <i class="fas fa-plus-circle"></i> Add Result
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finance.html">
+                                <i class="fas fa-money-bill-wave"></i> School Finance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="print-results.html">
+                                <i class="fas fa-print"></i> Print Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="fee-settings.html">
+                                <i class="fas fa-cogs"></i> Fee Settings
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="upload-excel.html">
+                                <i class="fas fa-upload"></i> Upload Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="generate-excel.html">
+                                <i class="fas fa-download"></i> Generate Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="about.html">
+                                <i class="fas fa-info-circle"></i> About
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner mb-4 mx-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="display-6 mb-2">About SMS</h1>
+                            <p class="lead mb-0">Student and School Management System</p>
+                        </div>
+                        <div class="welcome-icon-large">
+                            <img src="images/logo.png" alt="SMS Logo">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-md-4">
+                    <!-- About Content -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">About SMS</h6>
+                                </div>
+                                <div class="card-body">
+                                    <p class="lead">SMS (Student Management System) is a comprehensive web-based application designed to streamline school administration and student management processes.</p>
+                                    
+                                    <h5 class="text-primary mt-4">Key Features</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul class="list-unstyled">
+                                                <li><i class="fas fa-check text-success me-2"></i> Student Registration & Management</li>
+                                                <li><i class="fas fa-check text-success me-2"></i> Fee Collection & Tracking</li>
+                                                <li><i class="fas fa-check text-success me-2"></i> Financial Management</li>
+                                                <li><i class="fas fa-check text-success me-2"></i> Academic Records</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="list-unstyled">
+                                                <li><i class="fas fa-check text-success me-2"></i> Excel Import/Export</li>
+                                                <li><i class="fas fa-check text-success me-2"></i> Real-time Dashboard</li>
+                                                <li><i class="fas fa-check text-success me-2"></i> Mobile Responsive Design</li>
+                                                <li><i class="fas fa-check text-success me-2"></i> Offline Capability (PWA)</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <h5 class="text-primary mt-4">Technology Stack</h5>
+                                    <p>Built with modern web technologies including HTML5, CSS3, Bootstrap 5, JavaScript ES6+, Chart.js for visualizations, and Progressive Web App capabilities for offline functionality.</p>
+
+                                    <h5 class="text-primary mt-4">Version Information</h5>
+                                    <p><strong>Version:</strong> 1.0.0<br>
+                                    <strong>Release Date:</strong> 2024<br>
+                                    <strong>License:</strong> Educational Use</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Development Team -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">Development Team</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row text-center">
+                                        <div class="col-md-4 mb-3">
+                                            <div class="developer-profile">
+                                                <img src="images/dev1.jpg" alt="Developer 1" class="rounded-circle mb-2" style="width: 80px; height: 80px; object-fit: cover;">
+                                                <h6>Developer 1</h6>
+                                                <p class="text-muted">Lead Developer</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <div class="developer-profile">
+                                                <img src="images/dev2.jpg" alt="Developer 2" class="rounded-circle mb-2" style="width: 80px; height: 80px; object-fit: cover;">
+                                                <h6>Developer 2</h6>
+                                                <p class="text-muted">Frontend Developer</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <div class="developer-profile">
+                                                <img src="images/dev3.jpg" alt="Developer 3" class="rounded-circle mb-2" style="width: 80px; height: 80px; object-fit: cover;">
+                                                <h6>Developer 3</h6>
+                                                <p class="text-muted">UI/UX Designer</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="footer-content">
+                <div class="developer-card">
+                    <img src="images/dev1.jpg" alt="Developer 1" class="developer-photo">
+                    <span class="developer-name">Developer 1</span>
+                </div>
+                <div class="developer-card">
+                    <img src="images/dev2.jpg" alt="Developer 2" class="developer-photo">
+                    <span class="developer-name">Developer 2</span>
+                </div>
+                <div class="developer-card">
+                    <img src="images/dev3.jpg" alt="Developer 3" class="developer-photo">
+                    <span class="developer-name">Developer 3</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>
